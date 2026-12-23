@@ -1,3 +1,8 @@
+body{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .container{
     display: flex;
     flex-wrap: wrap;   
@@ -5,8 +10,6 @@
 }
 
 .grid{
-    width: 40px;
-    height: 40px;
     box-sizing: border-box;
     border: 1px solid black;
 }
