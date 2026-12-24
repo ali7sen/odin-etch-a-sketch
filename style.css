@@ -1,19 +1,44 @@
-body{
+body {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-.container{
+
+.container {
     display: flex;
-    flex-wrap: wrap;   
-    width: 640px;
+    flex-wrap: wrap;
+    width: 600px;
+    margin: 10px;
 }
 
-.grid{
+.grid {
     box-sizing: border-box;
     border: 1px solid black;
 }
 
-.colored{
+.colored {
     background-color: black;
+}
+
+.color{
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.color button{
+    padding: 10px 20px;
+    height: 60px;
+    min-width: 120px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+button:hover {
+    background-color: #DBEAFE;
 }

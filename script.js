@@ -1,20 +1,26 @@
-
+//Main function
 const container = document.querySelector('.container');
-function createGrid(nOfSquares){
-    function colorEvent(event){
-            if(event.buttons === 1){
-            event.currentTarget.classList.add("colored");
-            }
+const black = document.querySelector(".black");
+    const random = document.querySelector(".random")
+    const shading = document.querySelector(".shading");
+    let drawingMode = "black";
+    random.addEventListener("click", ()=> drawingMode = "random");
+    black.addEventListener("click", ()=> drawingMode = "black");
+    function colorEvent(event) {
+        if (event.buttons === 1) {
+            if(drawingMode === "black") event.currentTarget.style.backgroundColor = "black";
+            if(drawingMode === "random") event.currentTarget.style.backgroundColor = randomizeColor();
         }
+    }
+function createGrid(nOfSquares) {
     const containerWidth = container.clientWidth;
-    const size = containerWidth/nOfSquares;
-    for(let i = 0; i < nOfSquares * nOfSquares; i++){
+    const size = containerWidth / nOfSquares;
+    for (let i = 0; i < nOfSquares * nOfSquares; i++) {
         const squareDiv = document.createElement("div");
         squareDiv.classList.add("grid");
         squareDiv.style.width = `${size}px`;
         squareDiv.style.height = `${size}px`;
         container.appendChild(squareDiv);
-
 
         squareDiv.addEventListener("mouseover", colorEvent);
         squareDiv.addEventListener("mousedown", colorEvent);
@@ -28,25 +34,38 @@ const warning = document.createElement("p");
 warning.hidden = true;
 container.before(warning);
 
-create.addEventListener("click", () => {
-    if (input.valueAsNumber < 1 || input.valueAsNumber > 100){
+//Generate a new Grid when clicking "Create Grid" button or when pressing "Enter"
+function generateGrid(){
+     if (input.valueAsNumber < 1 || input.valueAsNumber > 100) {
         warning.textContent = "Please enter a number within the range."
         warning.hidden = false;
-    }  
-    else{
-        if(!Number.isInteger(input.valueAsNumber)){
+    }
+    else {
+        if (!Number.isInteger(input.valueAsNumber)) {
             warning.textContent = "The size must be an integer!";
             warning.hidden = false;
         }
-        else{
-        container.replaceChildren();
-        warning.hidden = true;
-        createGrid(input.valueAsNumber);
+        else {
+            container.replaceChildren();
+            warning.hidden = true;
+            createGrid(input.valueAsNumber);
         }
     }
+}
+create.addEventListener("click", generateGrid);
+input.addEventListener("keydown", (event)=>{
+    if(event.key === "Enter" && !event.repeat) generateGrid();
+})
+
+//Reset
+reset.addEventListener("click", () => {
+    const squares = document.querySelectorAll(".grid");
+    squares.forEach(element => element.style.backgroundColor = "");
 });
 
-reset.addEventListener("click", () => {
-    const coloredSquares = document.querySelectorAll(".colored");
-    coloredSquares.forEach(element => element.classList.remove("colored"));
-});
+
+function randomizeColor(){
+    return `rgb(${Math.floor(Math.random()*256)}, 
+    ${Math.floor(Math.random()*256)},
+    ${Math.floor(Math.random()*256)})`;
+}
