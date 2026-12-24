@@ -16,18 +16,14 @@ body {
     border: 1px solid black;
 }
 
-.colored {
-    background-color: black;
-}
-
-.color{
+.color {
     padding: 10px;
     display: flex;
     justify-content: space-between;
     gap: 30px;
 }
 
-.color button{
+.color button {
     padding: 10px 20px;
     height: 60px;
     min-width: 120px;

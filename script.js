@@ -1,17 +1,28 @@
 //Main function
 const container = document.querySelector('.container');
 const black = document.querySelector(".black");
-    const random = document.querySelector(".random")
-    const shading = document.querySelector(".shading");
-    let drawingMode = "black";
-    random.addEventListener("click", ()=> drawingMode = "random");
-    black.addEventListener("click", ()=> drawingMode = "black");
-    function colorEvent(event) {
-        if (event.buttons === 1) {
-            if(drawingMode === "black") event.currentTarget.style.backgroundColor = "black";
-            if(drawingMode === "random") event.currentTarget.style.backgroundColor = randomizeColor();
+const random = document.querySelector(".random");
+const shading = document.querySelector(".shading");
+let drawingMode = "black";
+random.addEventListener("click", () => drawingMode = "random");
+black.addEventListener("click", () => drawingMode = "black");
+shading.addEventListener("click", () => drawingMode = "shading");
+function colorEvent(event) {
+    const square = event.currentTarget;
+    if (event.buttons === 1) {
+        if (drawingMode !== "shading") {
+            square.style.opacity = 1;
+            square.dataset.visits = 0;
+        }
+        if (drawingMode === "black") square.style.backgroundColor = "black";
+        else if (drawingMode === "random") square.style.backgroundColor = randomizeColor();
+        else if (drawingMode === "shading") {
+            square.style.backgroundColor = "black";
+            square.style.opacity = Math.min(0.1 + 0.1 * square.dataset.visits, 1);
+            square.dataset.visits++;
         }
     }
+}
 function createGrid(nOfSquares) {
     const containerWidth = container.clientWidth;
     const size = containerWidth / nOfSquares;
@@ -20,6 +31,7 @@ function createGrid(nOfSquares) {
         squareDiv.classList.add("grid");
         squareDiv.style.width = `${size}px`;
         squareDiv.style.height = `${size}px`;
+        squareDiv.dataset.visits = 0;
         container.appendChild(squareDiv);
 
         squareDiv.addEventListener("mouseover", colorEvent);
@@ -35,8 +47,8 @@ warning.hidden = true;
 container.before(warning);
 
 //Generate a new Grid when clicking "Create Grid" button or when pressing "Enter"
-function generateGrid(){
-     if (input.valueAsNumber < 1 || input.valueAsNumber > 100) {
+function generateGrid() {
+    if (input.valueAsNumber < 1 || input.valueAsNumber > 100) {
         warning.textContent = "Please enter a number within the range."
         warning.hidden = false;
     }
@@ -53,19 +65,22 @@ function generateGrid(){
     }
 }
 create.addEventListener("click", generateGrid);
-input.addEventListener("keydown", (event)=>{
-    if(event.key === "Enter" && !event.repeat) generateGrid();
+input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.repeat) generateGrid();
 })
+
+function randomizeColor() {
+    return `rgb(${Math.floor(Math.random() * 256)}, 
+    ${Math.floor(Math.random() * 256)},
+    ${Math.floor(Math.random() * 256)})`;
+}
 
 //Reset
 reset.addEventListener("click", () => {
     const squares = document.querySelectorAll(".grid");
-    squares.forEach(element => element.style.backgroundColor = "");
+    squares.forEach(element => {
+        element.style.backgroundColor = "";
+        element.style.opacity = 1;
+        element.dataset.visits = 0;
+    });
 });
-
-
-function randomizeColor(){
-    return `rgb(${Math.floor(Math.random()*256)}, 
-    ${Math.floor(Math.random()*256)},
-    ${Math.floor(Math.random()*256)})`;
-}
